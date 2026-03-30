@@ -1,0 +1,28 @@
+DATA:
+  data_name: modelnet40
+  data_root: /home/shenwenlong/zwh02/Point-BERT-master/data/modelnet40_normal_resampled
+  classes: 40
+  num_point: 1024
+  normal_channel: True
+  loader: modelnat
+
+TRAIN:
+  train_gpu: [0]
+  train_workers: 8
+  train_batch_size: 16
+  train_batch_size_val: 8
+  base_lr: 0.001
+  weight_decay: 1e-4
+  epochs: 200
+  start_epoch: 0
+  print_freq: 10
+  save_freq: 1
+  save_path: exp/modelnet40/base_ife_gie_gcva_930_5
+  best_name: model_best.pth
+  manual_seed: 42
+
+TEST:
+  test_workers: 8
+
+MODEL:
+  dropout: 0.5
